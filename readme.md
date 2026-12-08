@@ -113,10 +113,10 @@ Example of configuraiton file:
 {
   "apikey": "your API key from https://cloud.quantag-it.com/profile",
   "debug": {
-    "server": "node3.quantag-it.com:5555"    
+    "server": "cloud.quantag-it.com:5555"    
   },
   "run": {
-    "server": "node3.quantag-it.com:5555"  
+    "server": "cloud.quantag-it.com:5555"  
   },
   "submit": {
     "backend": "ibm",

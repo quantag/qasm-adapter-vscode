@@ -2,6 +2,7 @@ import * as fs from 'fs/promises';
 import * as path from 'path';
 import * as vscode from 'vscode';
 import {log} from "./tools"
+import { BACKEND_URL } from "./config";
 
 // Type definition for function metadata
 export interface DetectFnInfo {
@@ -23,7 +24,7 @@ export interface GuppyConfig {
 
 export function getConfig(): GuppyConfig {
   return {
-    apiBase: "https://cryspprod3.quantag-it.com:444/api17",
+    apiBase: `${BACKEND_URL}/guppy`,
     timeoutMs: 20000,
     insecureTLS: false,
     formats: ["hugr", "json", "str"],

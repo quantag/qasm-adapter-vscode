@@ -28,7 +28,7 @@ import {
 import { GuppyCodeLensProvider } from "./GuppyCodeLensProvider";
 import { QasmHoverProvider } from './QasmHoverProvider';
 import { CudaQCodeLensProvider } from './cudaqCodeLensProvider';
-import { Config, updateConfig } from "./config";
+import { BACKEND_URL, Config, DEBUG_SERVER_HOST, DEBUG_SERVER_PORT, LEGACY_DEBUG_HOSTS, updateConfig } from "./config";
 import { openJobsPanel } from './jobsPanel';
 
 /*
@@ -39,7 +39,7 @@ const runMode: 'external' | 'server' | 'namedPipeServer' | 'inline' = 'server';
 
 
 const config = vscode.workspace.getConfiguration('remoteFiles');
-const apiBaseUrl = config.get<string>('baseUrl', 'https://cryspprod3.quantag-it.com/api5');
+const apiBaseUrl = config.get<string>('baseUrl', `${BACKEND_URL}/files`);
 let statusBarItem: vscode.StatusBarItem;
 const AUTH_CHECK_URL = Config["auth.check"];
 const AUTH_START_URL = Config["auth.start"];
@@ -1107,15 +1107,28 @@ class DebugAdapterExecutableFactory implements vscode.DebugAdapterDescriptorFact
 
 
 
+/**
+ * The debugger host from config.json, with the old debugger servers replaced by the
+ * current one: the program files are uploaded to BACKEND_URL, and QSCore reads them from
+ * its own disk, so it has to be the QSCore of the same server.
+ */
+function currentDebugHost(host: string): string {
+	if (LEGACY_DEBUG_HOSTS.includes(host.trim().toLowerCase())) {
+		log(`config.json names the old debugger server ${host}; using ${DEBUG_SERVER_HOST}`);
+		return DEBUG_SERVER_HOST;
+	}
+	return host;
+}
+
 class MockDebugAdapterServerDescriptorFactory implements vscode.DebugAdapterDescriptorFactory {
 	private server?: Net.Server;
 	private config: any;
 
-	private debugServerName: string  = "node3.quantag-it.com";
-	private debugServerPort: number = 5555;
+	private debugServerName: string  = DEBUG_SERVER_HOST;
+	private debugServerPort: number = DEBUG_SERVER_PORT;
 
-	private runServerName: string  = "node3.quantag-it.com";
-	private runServerPort: number = 5555;
+	private runServerName: string  = DEBUG_SERVER_HOST;
+	private runServerPort: number = DEBUG_SERVER_PORT;
 
 	constructor() {
 		this.loadConfig(); // Load config when the factory is created
@@ -1141,12 +1154,12 @@ class MockDebugAdapterServerDescriptorFactory implements vscode.DebugAdapterDesc
 			const [server, portStr] = debugServerEntry.split(':');
 
 			if (server && portStr) {
-				this.debugServerName = server;
+				this.debugServerName = currentDebugHost(server);
 				var _port = parseInt(portStr, 10);
 				
-				if (isNaN(this.debugServerPort)) {
+				if (isNaN(_port)) {
 					log('Invalid port value in backend configuration. Using default');
-					this.debugServerPort = 5555; // Reset if port is invalid
+					this.debugServerPort = DEBUG_SERVER_PORT; // Reset if port is invalid
 				} else {
 					this.debugServerPort = _port;
 					log(`Parsed debugServerName: ${this.debugServerName}, port: ${this.debugServerPort}`);
@@ -1159,12 +1172,12 @@ class MockDebugAdapterServerDescriptorFactory implements vscode.DebugAdapterDesc
 			const [server2, portStr2] = runServerEntry.split(':');
 
 			if (server2 && portStr2) {
-				this.runServerName = server2;
+				this.runServerName = currentDebugHost(server2);
 				var _port2 = parseInt(portStr2, 10);
 				
-				if (isNaN(this.runServerPort)) {
+				if (isNaN(_port2)) {
 					log('Invalid run port value in backend configuration. Using default');
-					this.runServerPort = 5555; // Reset if port is invalid
+					this.runServerPort = DEBUG_SERVER_PORT; // Reset if port is invalid
 				} else {
 					this.runServerPort = _port2;
 					log(`Parsed runServerName: ${this.runServerName}, port: ${this.runServerPort}`);

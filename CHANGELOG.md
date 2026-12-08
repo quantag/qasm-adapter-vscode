@@ -1,3 +1,9 @@
+# 1.0.43
+* The desktop extension uses the new backend server cloud.quantag-it.com: QSCore (debugger) on port 5555, the HTTP services on https://cloud.quantag-it.com:444 by name (`/files`, `/auth`, `/transpile`, `/pyzx`, `/guppy`, `/cudaq`, `/qec` instead of `/api2`, `/api10`, ...; the ones not moved there yet are forwarded to the old server), instead of cryspprod3 / node3
+* `config.json` with the old debugger server (`node3.quantag-it.com` or `cryspprod3.quantag-it.com` in `debug.server` / `run.server`) uses cloud.quantag-it.com: the program files are uploaded there, so the debugger must run there too
+* The service addresses received after login (`get_config`) that name the old server `cryspprod3.quantag-it.com:444/apiN` use the new server and service names as well
+* An invalid port in `debug.server` / `run.server` falls back to 5555 (it was not detected)
+
 # 1.0.42
 * README: the samples link points to the public Samples page of Quantag Studio (https://studio.quantag-it.com/samples), where the samples can be browsed and downloaded
 
