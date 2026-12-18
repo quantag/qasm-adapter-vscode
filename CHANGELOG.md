@@ -1,3 +1,6 @@
+# 1.0.45
+* Command **Quantag Studio: Start gdb Server** for C programs with QNative circuits: the program is built and started on the server under a gdb server, and the Debug Console shows how to connect any gdb (`gdb -ex "target remote cloud.quantag-it.com:<port>"`) or lldb (`gdb-remote`). QNative's debugger commands (`qbreak`, `qstep`, `qstate`, ...) work there. Only this computer may connect; stopping the session closes the server. Needs QSCore 1.0.32. Launch configurations can set `"gdbServer": true` for the same
+
 # 1.0.44
 * C programs with QNative circuits (`.c` with `#include "qarm.h"`): Debug Circuit and Run Circuit buttons, breakpoints. The debugger server builds and runs the program, collects every circuit it runs and steps through their gates with the line of the C program highlighted (the gate's line in a `qarm_gate` table, or the line that ran the circuit); what the program printed is shown in the Debug Console. Needs QSCore 1.0.31 with QNative 1.20 on the server
 * Headers included with `#include "..."` from a `.c` program are uploaded with it

@@ -53,6 +53,28 @@ Using command 'Render Qiskit Circuit' in Commands Palette you can render circuit
 ![Circuit](images/screenCircuit.png)
 
 
+## C programs with QNative circuits
+
+A `.c` file that includes `qarm.h` (QNative) has the same **Debug Circuit** and **Run Circuit** buttons. The
+program is built and run on the server, every circuit it runs is collected, and you step through their gates
+one by one with the line of the C program highlighted and the state shown after every step.
+
+To debug the C program itself with your own gdb or lldb, run **Quantag Studio: Start gdb Server** (Command
+Palette) on the file. The program is built and started on the server, and the Debug Console shows the address:
+
+```
+gdb -ex "target remote cloud.quantag-it.com:5563"
+(gdb) source <QNative>/share/qarm/debug/qnative_debug.py
+(gdb) qbreak
+(gdb) continue
+(gdb) qstep
+(gdb) qstate
+```
+
+gdb reads the program from the server. On Windows use a gdb that can debug Linux programs (for example
+`gdb-multiarch` in WSL or MSYS2); on macOS, `lldb -o "gdb-remote cloud.quantag-it.com:5563"`. Only your
+computer may connect, and stopping the session in VS Code closes the server.
+
 ## 3D Circuit visualization
 
 Open .qasm file and execute command *3D Circuit Visualizer* from Command Palette

@@ -50,6 +50,22 @@ export function activateMockDebug(context: vscode.ExtensionContext, factory?: vs
 				});
 			}
 		}),
+		// C with QNative circuits: the program runs on the server under a gdb server for any gdb or lldb
+		vscode.commands.registerCommand('quantagStudio.startGdbServer', (resource: vscode.Uri) => {
+			let targetResource = resource;
+			if (!targetResource && vscode.window.activeTextEditor) {
+				targetResource = vscode.window.activeTextEditor.document.uri;
+			}
+			if (targetResource) {
+				vscode.debug.startDebugging(undefined, {
+					type: 'mock',
+					name: 'gdb Server',
+					request: 'launch',
+					program: targetResource.fsPath,
+					gdbServer: true
+				});
+			}
+		}),
 		// Debug circuit
 		vscode.commands.registerCommand('extension.mock-debug.submitEditorContents', (resource: vscode.Uri) => {
 			const editor = vscode.window.activeTextEditor;
