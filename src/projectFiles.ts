@@ -263,7 +263,7 @@ function dependenciesOf(file: string, programDir: string, root: string): { deps:
 	if (ext === '.py') {
 		return { deps: pythonDependencies(file, source, programDir, root), reason: 'import' };
 	}
-	if (['.cpp', '.cc', '.cxx', '.h', '.hpp', '.hh'].includes(ext)) {
+	if (['.c', '.cpp', '.cc', '.cxx', '.h', '.hpp', '.hh'].includes(ext)) {
 		return { deps: includeDependencies(file, source, 'cpp', root), reason: 'include' };
 	}
 	if (['.qasm', '.inc'].includes(ext)) {

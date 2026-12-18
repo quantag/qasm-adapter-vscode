@@ -116,6 +116,14 @@ describe('C++ and OpenQASM includes', () => {
 		assert.deepStrictEqual(collected(root, 'main.cpp'), ['kernels/bell.h', 'kernels/common.h', 'main.cpp']);
 		assert.deepStrictEqual(collected(root, 'circuit.qasm'), ['circuit.qasm', 'gates.inc']);
 	});
+
+	it('follows the includes of a C program with QNative circuits, not qarm.h', () => {
+		const root = project({
+			'vqe.c': '#include <stdio.h>\n#include "qarm.h"\n#include "h2.h"\n',
+			'h2.h': '',
+		});
+		assert.deepStrictEqual(collected(root, 'vqe.c'), ['h2.h', 'vqe.c']);
+	});
 });
 
 describe('data files, filters and limits', () => {
