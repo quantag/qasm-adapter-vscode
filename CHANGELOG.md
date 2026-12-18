@@ -1,3 +1,7 @@
+# 1.0.44
+* C programs with QNative circuits (`.c` with `#include "qarm.h"`): Debug Circuit and Run Circuit buttons, breakpoints. The debugger server builds and runs the program, collects every circuit it runs and steps through their gates with the line of the C program highlighted (the gate's line in a `qarm_gate` table, or the line that ran the circuit); what the program printed is shown in the Debug Console. Needs QSCore 1.0.31 with QNative 1.20 on the server
+* Headers included with `#include "..."` from a `.c` program are uploaded with it
+
 # 1.0.43
 * The desktop extension uses the new backend server cloud.quantag-it.com: QSCore (debugger) on port 5555, the HTTP services on https://cloud.quantag-it.com:444 by name (`/files`, `/auth`, `/transpile`, `/pyzx`, `/guppy`, `/cudaq`, `/qec` instead of `/api2`, `/api10`, ...; the ones not moved there yet are forwarded to the old server), instead of cryspprod3 / node3
 * `config.json` with the old debugger server (`node3.quantag-it.com` or `cryspprod3.quantag-it.com` in `debug.server` / `run.server`) uses cloud.quantag-it.com: the program files are uploaded there, so the debugger must run there too
