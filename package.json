@@ -1,7 +1,7 @@
 {
   "name": "quantag-studio",
   "displayName": "Quantag Studio",
-  "version": "1.0.44",
+  "version": "1.0.45",
   "publisher": "QuantagITSolutionsGmbH",
   "description": "Quantag Studio: Quantum circuit debugger, compiler, and visualizer for OpenQASM, Qiskit, pyTKET, Guppy, and CUDA-Q.",
   "author": {
@@ -204,6 +204,10 @@
           "when": "resourceLangId == c"
         },
         {
+          "command": "quantagStudio.startGdbServer",
+          "when": "resourceLangId == c"
+        },
+        {
           "command": "extension.mock-debug.runEditorContents",
           "when": "resourceLangId == c"
         },
@@ -236,6 +240,12 @@
         "command": "quantagStudio.showCompiledQasm",
         "title": "Show Compiled OpenQASM",
         "category": "Quantag Studio"
+      },
+      {
+        "command": "quantagStudio.startGdbServer",
+        "title": "Start gdb Server",
+        "category": "Quantag Studio",
+        "enablement": "!inDebugMode"
       },
       {
         "command": "extension.mock-debug.debugEditorContents",
@@ -418,6 +428,11 @@
                 "type": "boolean",
                 "description": "Automatically stop after launch.",
                 "default": true
+              },
+              "gdbServer": {
+                "type": "boolean",
+                "description": "C with QNative circuits: run the program on the server under a gdb server that any gdb or lldb can connect to, instead of stepping through its circuits.",
+                "default": false
               },
               "trace": {
                 "type": "boolean",
